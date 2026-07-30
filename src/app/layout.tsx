@@ -3,6 +3,7 @@ import { Anton, Inter } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { leerContenido } from "@/lib/content-store";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -39,15 +40,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const contenido = await leerContenido();
   return (
     <html lang="es" className={`${anton.variable} ${inter.variable}`}>
       <body>
-        <LanguageProvider>
+        <LanguageProvider contenido={contenido}>
           <SmoothScroll>{children}</SmoothScroll>
         </LanguageProvider>
       </body>

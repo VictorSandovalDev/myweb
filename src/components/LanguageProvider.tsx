@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { content, type Lang, type Content } from "@/lib/content";
+import type { Lang, Content } from "@/lib/content";
 
 type Ctx = {
   lang: Lang;
@@ -12,7 +12,13 @@ type Ctx = {
 
 const LanguageContext = createContext<Ctx | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({
+  children,
+  contenido,
+}: {
+  children: React.ReactNode;
+  contenido: Record<Lang, Content>;
+}) {
   const [lang, setLang] = useState<Lang>("es");
 
   useEffect(() => {
@@ -29,7 +35,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider
-      value={{ lang, setLang, toggle, t: content[lang] as unknown as Content }}
+      value={{ lang, setLang, toggle, t: contenido[lang] }}
     >
       {children}
     </LanguageContext.Provider>
